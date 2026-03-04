@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!--
+    ═══════════════════════════════════════════════════════════════════════════
+     TASK 5a — XML-Based Component Scan Configuration
+     ─────────────────────────────────────────────────────────────────────────
+     This file enables annotation-driven Spring DI using only XML.
+     No manual <bean> definitions are needed — Spring discovers classes
+     automatically via the component scan.
+    ═══════════════════════════════════════════════════════════════════════════
+
+     WHAT THIS FILE DOES:
+     ─────────────────────────────────────────────────────────────────────────
+     1. <context:annotation-config/>
+            Activates processing of @Autowired, @Value, @PostConstruct etc.
+            Without this, annotations on beans are IGNORED.
+
+     2. <context:component-scan base-package="com.college.model"/>
+            Tells Spring to scan the given package for classes annotated with:
+              @Component   → generic Spring-managed bean
+              @Service     → service layer bean
+              @Repository  → data access bean
+              @Controller  → web layer bean
+            Spring creates instances of these classes and registers them.
+
+     HOW @Autowired IS RESOLVED BY XML CONFIG:
+     ─────────────────────────────────────────────────────────────────────────
+      1. Spring scans com.college.model
+      2. Finds @Component on Certification → creates Certification bean
+      3. Finds @Component on Student       → creates Student bean
+      4. Sees @Autowired on Student.certification field
+      5. Looks in container for a bean of type Certification
+      6. Finds it → injects it into Student.certification
+      7. Both beans are now wired — no new keyword used by developer
+    -->
+
+    <!-- Step 1: Enable annotation processing (@Autowired, @Value, etc.) -->
+    <context:annotation-config/>
+
+    <!-- Step 2: Scan the model package for @Component classes -->
+    <context:component-scan base-package="com.college.model"/>
+
+</beans>

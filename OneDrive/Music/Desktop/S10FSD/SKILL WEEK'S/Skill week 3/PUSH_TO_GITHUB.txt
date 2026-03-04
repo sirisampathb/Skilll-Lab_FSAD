@@ -1,0 +1,54 @@
+PUSH TO GITHUB — Step-by-Step Guide
+====================================
+
+Prerequisites:
+  - Git installed (git --version)
+  - GitHub account at github.com
+  - Java 11+ and Maven installed
+
+──────────────────────────────────────────────────────
+STEP 1: Extract this ZIP
+──────────────────────────────────────────────────────
+Extract the ZIP and open a terminal inside:
+  hibernate-inventory/
+
+──────────────────────────────────────────────────────
+STEP 2: Initialize Git repository
+──────────────────────────────────────────────────────
+  git init
+  git config --global user.name "Your Name"
+  git config --global user.email "you@example.com"
+
+──────────────────────────────────────────────────────
+STEP 3: Stage and commit all files
+──────────────────────────────────────────────────────
+  git add .
+  git commit -m "Initial commit: Hibernate Inventory CRUD project"
+
+──────────────────────────────────────────────────────
+STEP 4: Create GitHub repository
+──────────────────────────────────────────────────────
+  1. Go to https://github.com
+  2. Click + → New repository
+  3. Name it: hibernate-inventory
+  4. Set to Public or Private
+  5. Do NOT add README/gitignore (already included)
+  6. Click Create repository
+  7. Copy the HTTPS URL shown
+
+──────────────────────────────────────────────────────
+STEP 5: Connect and push
+──────────────────────────────────────────────────────
+  git remote add origin https://github.com/YourUsername/hibernate-inventory.git
+  git branch -M main
+  git push -u origin main
+
+──────────────────────────────────────────────────────
+STEP 6: Test the project locally
+──────────────────────────────────────────────────────
+  mvn clean package
+  java -jar target/hibernate-inventory-1.0-SNAPSHOT.jar
+
+──────────────────────────────────────────────────────
+DONE! Your Hibernate project is now on GitHub.
+──────────────────────────────────────────────────────

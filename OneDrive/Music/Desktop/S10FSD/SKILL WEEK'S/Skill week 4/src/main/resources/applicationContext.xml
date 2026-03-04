@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+    ═══════════════════════════════════════════════════════════════════════════
+     SPRING XML CONFIGURATION — Task 4a & Task 5
+     ─────────────────────────────────────────────────────────────────────────
+     This file defines Spring beans using XML.
+     The Spring IoC container reads this file and manages object creation.
+
+     Two beans are defined here:
+       1. studentConstructor  — values injected via <constructor-arg>
+       2. studentSetter       — values injected via <property> (setter)
+    ═══════════════════════════════════════════════════════════════════════════
+    -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────────────
+         BEAN 1: Constructor Injection
+         ─────────────────────────────────────────────────────────────────────
+         id         → bean identifier (used to retrieve from container)
+         class      → fully qualified class name of the POJO
+         <constructor-arg> → maps to Student(int, String, String, int)
+
+         Spring matches constructor args by:
+           - type    : value + type="int"  (for primitives)
+           - index   : index="0" (zero-based position)
+           - name    : name="studentId"    (parameter name — most readable)
+    ──────────────────────────────────────────────────────────────────────── -->
+
+    <bean id="studentConstructor" class="com.institute.model.Student">
+        <!-- arg 0: studentId (int) -->
+        <constructor-arg name="studentId" value="1001" type="int"/>
+        <!-- arg 1: name (String) -->
+        <constructor-arg name="name"      value="Alice Johnson"/>
+        <!-- arg 2: course (String) -->
+        <constructor-arg name="course"    value="Java Full Stack"/>
+        <!-- arg 3: year (int) -->
+        <constructor-arg name="year"      value="2" type="int"/>
+    </bean>
+
+
+    <!-- ─────────────────────────────────────────────────────────────────────
+         BEAN 2: Setter Injection
+         ─────────────────────────────────────────────────────────────────────
+         <property> maps to setter methods:
+           name="studentId" → calls setStudentId()
+           name="name"      → calls setName()
+           name="course"    → calls setCourse()   ← Task 3
+           name="year"      → calls setYear()     ← Task 3
+
+         Spring first calls new Student() (no-arg constructor),
+         then calls each setter in the order listed.
+    ──────────────────────────────────────────────────────────────────────── -->
+
+    <bean id="studentSetter" class="com.institute.model.Student">
+        <property name="studentId" value="1002"/>
+        <property name="name"      value="Bob Martinez"/>
+        <property name="course"    value="Python Data Science"/>  <!-- Task 3 setter -->
+        <property name="year"      value="3"/>                    <!-- Task 3 setter -->
+    </bean>
+
+
+    <!-- ─────────────────────────────────────────────────────────────────────
+         BEAN 3: Mixed Injection (Constructor + Setter together)
+         ─────────────────────────────────────────────────────────────────────
+         Constructor sets the required fields (studentId, name),
+         then setter overrides or sets optional fields (course, year).
+    ──────────────────────────────────────────────────────────────────────── -->
+
+    <bean id="studentMixed" class="com.institute.model.Student">
+        <!-- Constructor injects id and name -->
+        <constructor-arg name="studentId" value="1003" type="int"/>
+        <constructor-arg name="name"      value="Carol Williams"/>
+        <constructor-arg name="course"    value="Placeholder" />
+        <constructor-arg name="year"      value="1" type="int"/>
+        <!-- Setter overrides course and year -->
+        <property name="course" value="DevOps and Cloud"/>
+        <property name="year"   value="1"/>
+    </bean>
+
+</beans>
